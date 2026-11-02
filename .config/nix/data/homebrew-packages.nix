@@ -28,6 +28,7 @@
     "dolphin"
     "drawio"
     "firefox"
+    "flox"
     "geekbench"
     "ghostty"
     "google-chrome"
