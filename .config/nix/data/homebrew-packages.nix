@@ -26,6 +26,7 @@
     "datagrip"
     "discord"
     "dolphin"
+    "drawio"
     "firefox"
     "geekbench"
     "ghostty"
