@@ -14,6 +14,8 @@
     "amazon-photos"
     "android-studio"
     "anki"
+    "antigravity"
+    "antigravity-cli"
     "appcleaner"
     "autodesk-fusion"
     "bambu-studio"
