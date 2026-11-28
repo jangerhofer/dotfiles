@@ -33,6 +33,7 @@
     "ghostty"
     "google-chrome"
     "google-drive"
+    "google-gemini"
     "gpg-suite-no-mail"
     "grandperspective"
     "iina"
