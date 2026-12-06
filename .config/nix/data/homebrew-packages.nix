@@ -51,6 +51,7 @@
     "qgis"
     "raspberry-pi-imager"
     "raycast"
+    "rex-app"
     "rhino-app"
     "saleae-logic"
     "shortcat"
