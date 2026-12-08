@@ -59,9 +59,6 @@ in
       # Expire old Home Manager generations by timestamp, e.g. hmgc '-30 days'
       hmgc = "${homeManagerBin} expire-generations";
 
-      # Delete old profile generations, then garbage-collect unreachable store paths
-      ngc = "nix-collect-garbage -d";
-
       # Delete profile generations older than a given age, e.g. ngco 30d
       ngco = "nix-collect-garbage --delete-older-than";
 
@@ -270,6 +267,14 @@ in
       }
 
       # Nix workflow functions
+      # Delete old user generations, collect garbage, and deduplicate the store.
+      def --wrapped ngc [...args: string] {
+        ^nix-collect-garbage -d ...$args
+        if not ($args | any {|arg| $arg in ["--dry-run" "--help" "--version"] }) {
+          ^nix store optimise
+        }
+      }
+
       def ncheck [] {
         cd $"($env.HOME)/.config/nix"
         git -C $env.HOME --git-dir $"($env.HOME)/.dotfiles" --work-tree $env.HOME diff HEAD -- .config/nix/flake.lock
