@@ -154,7 +154,7 @@ The dotfiles include a comprehensive Nix setup located in `~/.config/nix/` that 
 - **Cross-platform**: Supports both macOS (via nix-darwin) and Linux
 - **Modular design**: Each application has its own Nix module for easy management
 - **System integration**: On macOS, manages system preferences via nix-darwin
-- **Development tools**: Includes modern CLI tools like ripgrep, lazygit, zellij, btop
+- **Development tools**: Includes ripgrep, lazygit, and btop
 - **Reproducible**: Flake.lock ensures consistent dependency versions
 
 ### Nix Management Commands

@@ -130,7 +130,6 @@ in
     ./starship.nix
     ./btop.nix
     ./helix.nix
-    ./zellij.nix
     ./k9s.nix
     ./nushell.nix
     ./ssh.nix

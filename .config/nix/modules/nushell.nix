@@ -36,12 +36,6 @@ in
       d = "lazydocker";
       lg = "lazygit";
       yt = "yt-dlp";
-      zj = "zellij";
-      zls = "zellij list-sessions";
-      za = "zellij attach";
-      zc = "zellij attach --create";
-      zbg = "zellij attach --create-background";
-      zk = "zellij kill-session";
       l = "eza -la";
       claude = "/Users/jdangerhofer/.claude/local/claude";
 
@@ -245,29 +239,6 @@ in
 
       def --wrapped pi [id: string, ...args: string] {
         ^ssh $"pi@cm5-($id)" ...$args
-      }
-
-      def complete-zellij-sessions [] {
-        let raw = (^zellij list-sessions --short --no-formatting | complete)
-        if $raw.exit_code != 0 {
-          return []
-        }
-        $raw.stdout
-        | lines
-        | where {|session| ($session | str trim) != ""}
-        | uniq
-        | sort
-      }
-
-      def --wrapped zac [
-        session?: string@"complete-zellij-sessions",
-        ...args: string
-      ] {
-        if ($session | is-empty) {
-          ^zellij attach --create ...$args
-        } else {
-          ^zellij attach --create $session ...$args
-        }
       }
 
       # Wrapped git shorthand with alias-aware completion.
