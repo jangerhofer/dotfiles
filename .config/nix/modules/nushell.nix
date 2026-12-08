@@ -351,6 +351,7 @@ in
 
       # Update Homebrew formulae and casks, then remove all old cached downloads.
       def bup [] {
+        brew update
         brew upgrade
         brew cleanup --prune=all
       }
