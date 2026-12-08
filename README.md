@@ -71,6 +71,11 @@ To select the VPS profile, which currently uses the username `jda`:
 HOME_MANAGER_PROFILE_NAME=vps-aarch64 "$HOME/.bootstrap.sh"
 ```
 
+All three Linux profiles install Rex and run a personal server as a systemd user
+service. After activation, check it with `systemctl --user status rex`. To keep
+sessions running after your last logout, run `loginctl enable-linger` once on
+that host. Connect from your Mac with `rex -S ssh://user@host ls`.
+
 Linux workstation Git signing uses `ssh-keygen` and the configured SSH public key.
 Set `SSH_AUTH_SOCK` to an agent holding that key. macOS continues to use 1Password's
 signing helper.

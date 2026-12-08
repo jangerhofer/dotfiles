@@ -4,6 +4,10 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -19,6 +23,7 @@
       self,
       nixpkgs,
       nixpkgs-unstable,
+      rex,
       home-manager,
       nix-darwin,
     }:
@@ -167,11 +172,26 @@
               "linux-aarch64"
             else
               "macos-aarch64";
+          pkgs = nixpkgs.legacyPackages.${system};
           pkgsUnstable = nixpkgs-unstable.legacyPackages.${system};
         in
         home-manager.lib.homeManagerConfiguration {
-          pkgs = nixpkgs.legacyPackages.${system};
-          modules = [ ./modules/home.nix ] ++ extraProfileModules;
+          inherit pkgs;
+          modules = [
+            ./modules/home.nix
+          ]
+          ++ nixpkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+            rex.homeManagerModules.default
+            (
+              { config, ... }:
+              {
+                services.rex.enable = true;
+                # Rex also looks here when non-interactive SSH omits the Nix profile from PATH.
+                home.file.".local/bin/rex".source = "${config.programs.rex.package}/bin/rex";
+              }
+            )
+          ]
+          ++ extraProfileModules;
           extraSpecialArgs = {
             inherit username enableMediaServer pkgsUnstable;
             homeManagerProfileName = homeManagerTarget;
