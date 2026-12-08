@@ -7,8 +7,7 @@
 
     # Infrastructure as Code
     opentofu # OpenTofu CLI
-    terraform # Infrastructure provisioning
-    terragrunt # Terraform wrapper
+    terragrunt # OpenTofu wrapper
     packer # Image building
 
     # Container orchestration
@@ -41,7 +40,7 @@
     # Kubernetes
     KUBECTL_EXTERNAL_DIFF = "delta";
 
-    # Terraform
+    # OpenTofu provider cache
     TF_PLUGIN_CACHE_DIR = "$HOME/.terraform.d/plugin-cache";
   };
 }

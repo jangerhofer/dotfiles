@@ -156,7 +156,7 @@ in
     ++ lib.optionals (!isVpsProfile) workstationPackages
     ++ lib.optionals isDarwin darwinPackages;
 
-  # Allow unfree packages (required for terraform and other BSL/commercial packages)
+  # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
   # Keep common editor and PATH defaults consistent outside Nushell too.
