@@ -115,6 +115,13 @@
                   shell = pkgs.nushell;
                 };
 
+                # SSH runs commands without interactive shell startup. Rex needs
+                # the Homebrew bin directory on that PATH.
+                environment.etc."ssh/sshd_config.d/110-homebrew-path.conf".text = ''
+                  Match User ${username}
+                    SetEnv PATH=/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin
+                '';
+
                 # Add nushell to system shells
                 environment.shells = with pkgs; [
                   nushell
