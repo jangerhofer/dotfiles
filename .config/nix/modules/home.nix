@@ -69,7 +69,6 @@ let
 
     bat
     eza
-    tmux
     mtr
     rsync
     nmap

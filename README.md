@@ -84,7 +84,6 @@ dt status
 
 # Add new files to track
 dt add .vimrc
-dt add .config/tmux/
 
 # Commit changes
 dt commit -m "Update vim config"
