@@ -10,7 +10,6 @@
 }:
 
 let
-  enablePiProxy = false;
   profileName = if homeManagerProfileName == null then "" else homeManagerProfileName;
   isDarwin = pkgs.stdenv.isDarwin;
   isVpsProfile = profileName == "vps-aarch64";
@@ -302,26 +301,6 @@ in
       };
       StandardOutPath = "${config.home.homeDirectory}/.cache/nix-maintenance.log";
       StandardErrorPath = "${config.home.homeDirectory}/.cache/nix-maintenance.log";
-    };
-  };
-
-  # Caddy proxy service for Pi devices. Disabled unless the proxy config exists
-  # and the machine opts in.
-  launchd.agents.caddy-pi-proxy = lib.mkIf (isDarwin && enablePiProxy) {
-    enable = true;
-    config = {
-      ProgramArguments = [
-        "${pkgs.caddy}/bin/caddy"
-        "run"
-        "--config"
-        "${config.home.homeDirectory}/.config/caddy/pi-proxy.json"
-        "--adapter"
-        "caddyfile"
-      ];
-      RunAtLoad = true;
-      KeepAlive = true;
-      StandardOutPath = "${config.home.homeDirectory}/.config/caddy/caddy.log";
-      StandardErrorPath = "${config.home.homeDirectory}/.config/caddy/caddy.log";
     };
   };
 }
