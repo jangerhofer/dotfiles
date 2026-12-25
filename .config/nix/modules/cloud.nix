@@ -21,16 +21,8 @@
     stern # Kubernetes log tailing
   ];
 
-  # AWS CLI configuration
-  programs.awscli = {
-    enable = true;
-    settings = {
-      default = {
-        region = "us-east-1";
-        output = "json";
-      };
-    };
-  };
+  # Keep SSO profiles local in ~/.aws/config.
+  programs.awscli.enable = true;
 
   # Set common cloud environment variables
   home.sessionVariables = {
