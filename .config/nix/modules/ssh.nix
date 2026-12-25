@@ -5,8 +5,11 @@
     enable = true;
     enableDefaultConfig = false;
 
-    # Include OrbStack SSH config
-    includes = [ "~/.orbstack/ssh/config" ];
+    # Keep machine-specific hosts outside the generated SSH config.
+    includes = [
+      "~/.orbstack/ssh/config"
+      "~/.ssh/config.local"
+    ];
 
     # Common SSH configurations
     settings = {
